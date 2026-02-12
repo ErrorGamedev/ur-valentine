@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ur-Valentine ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-animation">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div>
+    </div>
+
+    <main id="app">
+        
+        <section id="creator-scene" class="scene active">
+            <h1 class="logo">Ur-Valentine <span class="dot">.</span></h1>
+            <p class="tagline">Wrap your feelings in a digital gift.</p>
+            
+            <div class="glass-panel">
+                <div class="input-row">
+                    <div class="input-wrapper">
+                        <label>FROM</label>
+                        <input type="text" id="sender" placeholder="Your Name" autocomplete="off">
+                    </div>
+                    <div class="input-wrapper">
+                        <label>TO</label>
+                        <input type="text" id="receiver" placeholder="Their Name" autocomplete="off">
+                    </div>
+                </div>
+                <div class="input-wrapper full">
+                    <label>MESSAGE</label>
+                    <textarea id="message" placeholder="Write something from the heart..." maxlength="500"></textarea>
+                </div>
+                <button id="create-btn" class="glow-btn">Wrap Gift 🎁</button>
+            </div>
+            
+            <div style="text-align:center; margin-top:20px;">
+                <a href="https://shazzu-x.netlify.app/" target="_blank" class="dev-link-btn">
+                    Visit Official Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </section>
+
+        <section id="share-scene" class="scene">
+            <div class="glass-panel center-align">
+                <div class="icon-box"><i class="fa-solid fa-gift fa-bounce"></i></div>
+                <h2>Gift Wrapped! 🎀</h2>
+                <p>Send this link to deliver your gift.</p>
+                
+                <div class="link-wrapper">
+                    <input type="text" id="share-link" placeholder="Your gift link" readonly>
+                    <button id="copy-btn">COPY</button>
+                </div>
+
+                <button id="warning-btn" class="warning-trigger">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Important Warning
+                </button>
+
+                <button onclick="location.reload()" class="text-btn">Create Another</button>
+            </div>
+        </section>
+
+        <div id="warning-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-shield-halved"></i> Liability Disclaimer</h3>
+                    <button id="close-modal" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Please Read Carefully:</strong></p>
+                    <p>You are solely responsible for the content you create and send using this service. This tool is designed for expressing affection to consensual partners.</p>
+                    <p class="highlight-red">The developer (Shahzad Ali) is NOT responsible for any misuse of this tool for harassment, emotional distress, bullying, or non-consensual communication.</p>
+                    <p>By copying the link, you agree that you are sending this message to someone who welcomes it.</p>
+                </div>
+                <button id="accept-warning" class="modal-btn">I Understand & Agree</button>
+            </div>
+        </div>
+
+        <section id="receiver-scene" class="scene">
+            
+            <div id="gift-container">
+                <p class="gift-label">A Gift for <span id="preview-to" class="highlight">You</span></p>
+                <div class="box-body" id="gift-box-btn">
+                    <div class="box-lid"><div class="box-bow"></div></div>
+                </div>
+                <p class="instruction">Tap to Open</p>
+            </div>
+
+            <div id="letter-container" class="hidden">
+                <div class="paper" id="capture-area">
+                    <div class="paper-header">
+                        <span class="date">Feb 14, 2026</span>
+                        <h1 class="dear-text">Dear <span id="show-to">Name</span>,</h1>
+                    </div>
+                    
+                    <div class="paper-body">
+                        <p id="show-message">Message...</p>
+                    </div>
+
+                    <div class="paper-footer">
+                        <p>With all my love,</p>
+                        <h2 class="signature" id="show-from">Sender</h2>
+                    </div>
+                    
+                    <div class="watermark">Ur-Valentine • Shahzad Ali</div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="save-photo-btn" class="photo-btn">
+                        <i class="fa-solid fa-camera"></i> Save as Memory
+                    </button>
+                    <button onclick="window.location.href = window.location.pathname" class="outline-btn">
+                        Send a Gift Back
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="https://shazzu-x.netlify.app/privacy" target="_blank">Privacy Policy</a>
+            <span class="divider">•</span>
+            <span>Developed by <span class="dev-name">Shahzad Ali</span></span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
